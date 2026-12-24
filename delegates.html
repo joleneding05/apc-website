@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <title>Delegates | Asia Pacific Conference 2027</title>
+  <meta name="description" content="Eligibility, delegate types, fees, how to register and visa guidance for the Asia Pacific Conference 2027.">
+
+  <link rel="stylesheet" href="css/fonts.css">
+
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="APC 2027 home"><img src="assets/logo/logo.png" alt="Asia Pacific Conference 2027" class="navbar__logo-img"></a>
+
+      <nav class="navbar__links" id="navLinks">
+        <a href="about.html">About</a>
+        <a href="program.html">Program</a>
+        <a href="delegates.html" aria-current="page">Delegates</a>
+        <a href="venue.html">Venue &amp; Travel</a>
+        <a href="partners.html">Partners</a>
+        <a href="team.html">Team</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <a href="delegates.html#register" class="btn btn--primary btn--small">Register</a>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="Open menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-header" data-photo="assets/headers/delegates.jpg">
+    <p class="eyebrow">Delegates</p>
+    <h1>Everything you need to join us</h1>
+    <p>Who can attend, what it costs, how to register, and how to get into Malaysia.</p>
+  </section>
+
+  <section class="content-block" style="padding-bottom:20px;">
+    <h2 style="text-align:center;">Who can attend</h2>
+    <p style="text-align:center;">APC 2027 is open to AIESEC members who are <strong>potentials</strong> for these leadership roles:</p>
+  </section>
+  <div class="type-cards">
+    <div class="type-card"><i class="ti ti-user"></i><h3>MCP</h3><p>Member Committee Presidents.</p></div>
+    <div class="type-card"><i class="ti ti-star"></i><h3>MCVP</h3><p>Member Committee Vice Presidents.</p></div>
+    <div class="type-card"><i class="ti ti-clipboard-list"></i><h3>LCP</h3><p>Local Committee Presidents.</p></div>
+    <div class="type-card"><i class="ti ti-id-badge-2"></i><h3>LCVP</h3><p>Local Committee Vice Presidents.</p></div>
+  </div>
+
+  <section class="content-block" style="padding-bottom:0;">
+    <h2 style="text-align:center;">Registration fees</h2>
+  </section>
+  <div class="fee-cards fee-cards--single" style="padding-top:28px;">
+    <div class="fee-card fee-card--featured"><h3>Early Bird</h3><p class="price">310 USD</p><p>limited to <strong>50 slots</strong></p></div>
+  </div>
+  <div class="content-block" style="padding-top:0;">
+    <ul class="plain">
+      <li><strong>What's included:</strong> meals, accommodation, conference materials, logistics</li>
+      <li><strong>Early bird registration policy &amp; bank guide:</strong> <a href="https://docs.google.com/document/d/1RznmMh8eKpoKkDzwAoS1wQ9btn5zI9exZb2AVlY30Uo/edit?tab=t.0" target="_blank" rel="noopener">read the policy and payment guide</a></li>
+      <li><strong>Cancellation &amp; refund policy:</strong> <a href="https://docs.google.com/document/d/15w9HKZ4LD4r2KLb-R3wQUYvJqi2dR4hZoM224zkoJ6o/edit?tab=t.0" target="_blank" rel="noopener">read the policy</a></li>
+    </ul>
+  </div>
+
+  <section class="content-block content-block--tint" style="max-width:none;">
+    <div style="max-width:712px;margin:0 auto;">
+      <h2>How to register</h2>
+      <ol class="steps">
+        <li>Check that you are an MCP, MCVP, LCP or LCVP.</li>
+        <li>Complete the registration form (opens <span class="js-opens-date">2 January 2027</span>).</li>
+        <li>Your MCP approves your registration. You then receive the payment instructions by email <strong>within 3 days after approval</strong>.</li>
+        <li>Complete your payment by following the <a href="https://docs.google.com/document/d/1RznmMh8eKpoKkDzwAoS1wQ9btn5zI9exZb2AVlY30Uo/edit?tab=t.0" target="_blank" rel="noopener">early bird registration policy &amp; bank guide</a>.</li>
+        <li>Check your visa requirements and submit your Malaysia Digital Arrival Card.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="content-block" id="register">
+    <h2 style="text-align:center;">Register now</h2>
+    <p style="text-align:center;">Registration opens <span class="js-opens-date">2 January 2027</span>.</p>
+
+    <div class="reg-card">
+      <div id="regNotice" class="reg-status reg-status--info" hidden></div>
+
+      <ol class="reg-steps" id="regSteps" aria-label="Registration progress">
+        <li class="reg-steps__item is-active" id="stepDot1"><span>1</span> About you</li>
+        <li class="reg-steps__item" id="stepDot2"><span>2</span> Preferences</li>
+      </ol>
+
+      <!-- ============ STEP 1 ============ -->
+      <form id="regForm" novalidate>
+        <fieldset id="regFields" class="reg-fieldset">
+          <div class="reg-grid">
+            <div class="reg-section field--full"><h3>About you</h3><p class="reg-section__sub">Takes about 3 minutes. Your answers are saved when you click Next. Your photo is uploaded when you click Next.</p></div>
+            <div class="field field--full">
+              <label for="f-name">What is your full name? <span class="req">*</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120">
+              <span class="hint">First name, middle name, last name. For example: Chong Zhan Xuan.</span>
+              <span class="field__error" data-error-for="name"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-preferred">How do you like to be called? <span class="req">*</span></label>
+              <input type="text" id="f-preferred" name="preferred" maxlength="60">
+              <span class="hint">This will be the name displayed on your delegate tag.</span>
+              <span class="field__error" data-error-for="preferred"></span>
+            </div>
+            <div class="field">
+              <label for="f-gender">What is your gender? <span class="req">*</span></label>
+              <select id="f-gender" name="gender">
+                <option value="">Select…</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer not to say</option>
+                <option>Others</option>
+              </select>
+              <span class="field__error" data-error-for="gender"></span>
+            </div>
+            <div class="field">
+              <label for="f-region">Select your region <span class="req">*</span></label>
+              <select id="f-region" name="region">
+                <option value="">Select…</option>
+                <option>Americas</option>
+                <option>Asia Pacific</option>
+                <option>Europe</option>
+                <option>Middle East and Africa</option>
+              </select>
+              <span class="field__error" data-error-for="region"></span>
+            </div>
+            <div class="field">
+              <label for="f-entity">Select your entity <span class="req">*</span></label>
+              <input type="text" id="f-entity" name="entity" maxlength="120">
+              <span class="hint">Type the name of your AIESEC entity, for example AIESEC in UM. </span>
+              <span class="field__error" data-error-for="entity"></span>
+            </div>
+            <div class="field">
+              <label for="f-role">What is your current role in AIESEC? <span class="req">*</span></label>
+              <select id="f-role" name="role">
+                <option value="">Select…</option>
+                <option>LCP</option>
+                <option>LCVP</option>
+                <option>MCP</option>
+                <option>MCVP</option>
+                <option>Team Leader</option>
+                <option>Member</option>
+                <option>Alumni</option>
+                <option>Other</option>
+              </select>
+              <span class="hint"></span>
+              <span class="field__error" data-error-for="role"></span>
+            </div>
+            <div class="field" id="wrap-function" hidden>
+              <label for="f-function">What is your function? <span class="req">*</span></label>
+              <select id="f-function" name="function">
+                <option value="">Select…</option>
+                <option>Business Development</option>
+                <option>Finance &amp; Legalities</option>
+                <option>Marketing</option>
+                <option>Talent Management</option>
+                <option>Incoming Exchange</option>
+                <option>Outgoing Exchange</option>
+                <option>Presidency / Executive Board</option>
+                <option>Other</option>
+              </select>
+              <span class="hint">Not needed for MCP or LCP.</span>
+              <span class="field__error" data-error-for="function"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-aiesecEmail">What is your AIESEC email? <span class="req">*</span></label>
+              <input type="email" id="f-aiesecEmail" name="aiesecEmail" autocomplete="email" maxlength="160">
+              <span class="hint">We use this email to send your registration ID and to match you when you come back.</span>
+              <span class="field__error" data-error-for="aiesecEmail"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">What is your contact number? <span class="req">*</span></label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="40">
+              <span class="hint">Preferably the number you are active on in WhatsApp or Telegram. Include your country code, for example +60 12 345 6789.</span>
+              <span class="field__error" data-error-for="phone"></span>
+            </div>
+            <div class="field">
+              <label for="f-telegram">What is your Telegram ID? <span class="req">*</span></label>
+              <input type="text" id="f-telegram" name="telegram" maxlength="60">
+              <span class="hint">For example @yourname.</span>
+              <span class="field__error" data-error-for="telegram"></span>
+            </div>
+            <div class="field field--full">
+              <div class="upload" data-kind="photo" data-required="true">
+                <div class="upload__info">
+                  <strong>Photo of you <span class="req">*</span></strong>
+                  <span class="hint">This will be used for your delegate tag (.png, .jpg or .jpeg). A clear photo of your face, looking at the camera.</span>
+                </div>
+                <div class="upload__action">
+                  <img class="upload__thumb" alt="" hidden>
+                  <input type="file" class="upload__input" id="u-photo" name="photo" accept="image/jpeg,image/png">
+                  <label class="upload__btn" for="u-photo"><i class="ti ti-upload"></i> <span class="upload__btntext">Choose file</span></label>
+                  <span class="upload__state" aria-live="polite"></span>
+                </div>
+                <span class="field__error" data-error-for="photo"></span>
+              </div>
+            </div>
+            <div class="reg-section field--full"><h3>Agreement</h3></div>
+            <div class="field field--full">
+              <span class="label" id="l-consent">Do you agree to let the information you provided in this form be processed by AIESEC International, as well as partners that will be part of the conference? <span class="req">*</span></span>
+              <div class="choice-group" role="radiogroup" aria-labelledby="l-consent">
+                <label class="check"><input type="radio" name="consent" value="Yes"><span>Yes</span></label>
+                <label class="check"><input type="radio" name="consent" value="No"><span>No</span></label>
+              </div>
+              <span class="hint"></span>
+              <span class="field__error" data-error-for="consent"></span>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+        </fieldset>
+
+        <div id="regStatus" class="reg-status reg-status--error" role="alert" hidden></div>
+
+        <div class="reg-actions">
+          <button type="submit" class="btn btn--cta" id="regSubmit">Next: your preferences &rarr;</button>
+        </div>
+        <p class="reg-hint">Fields marked * are required. Your photo is resized on your device before it uploads.</p>
+        <p class="reg-hint">Already started? <button type="button" class="reg-link" id="resumeOpen">Continue with your registration ID</button></p>
+      </form>
+
+      <!-- ============ CONTINUE LATER ============ -->
+      <form id="resumeForm" class="reg-resume" novalidate hidden>
+        <h3>Continue your registration</h3>
+        <p>Enter the registration ID we gave you and your AIESEC email.</p>
+        <div class="reg-grid">
+          <div class="field">
+            <label for="f-resumeId">Registration ID <span class="req">*</span></label>
+            <input type="text" id="f-resumeId" name="resumeId" placeholder="APC27-0001" maxlength="20" autocomplete="off">
+            <span class="field__error" data-error-for="resumeId"></span>
+          </div>
+          <div class="field">
+            <label for="f-resumeEmail">AIESEC email <span class="req">*</span></label>
+            <input type="email" id="f-resumeEmail" name="resumeEmail" maxlength="160" autocomplete="email">
+            <span class="field__error" data-error-for="resumeEmail"></span>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="resumeStatus" class="reg-status reg-status--error" role="alert" hidden></div>
+        <div class="reg-actions">
+          <button type="submit" class="btn btn--cta" id="resumeSubmit">Continue</button>
+          <button type="button" class="reg-link" id="resumeCancel">Cancel</button>
+        </div>
+      </form>
+
+      <!-- ============ STEP 2 ============ -->
+      <form id="regForm2" novalidate hidden>
+        <div class="reg-banner" id="step2Banner" role="status">
+          <i class="ti ti-circle-check"></i>
+          <div>
+            <strong id="step2Title">Step 1 saved!</strong>
+            <p>Your registration ID is <span class="reg-id" id="step2Id"></span>. Keep it safe. You can finish step 2 now, or come back later with your ID and AIESEC email.</p>
+          </div>
+        </div>
+
+        <fieldset id="regFields2" class="reg-fieldset">
+          <div class="reg-grid">
+            <div class="reg-section field--full" id="photoLateHead" hidden><h3>Your photo</h3></div>
+            <div id="photoLate" class="field--full" hidden>
+<div class="field field--full">
+              <div class="upload" data-kind="photo" data-required="true">
+                <div class="upload__info">
+                  <strong>Photo of you <span class="req">*</span></strong>
+                  <span class="hint">This will be used for your delegate tag (.png, .jpg or .jpeg). A clear photo of your face, looking at the camera.</span>
+                </div>
+                <div class="upload__action">
+                  <img class="upload__thumb" alt="" hidden>
+                  <input type="file" class="upload__input" id="u-photo2" name="photo" accept="image/jpeg,image/png">
+                  <label class="upload__btn" for="u-photo2"><i class="ti ti-upload"></i> <span class="upload__btntext">Choose file</span></label>
+                  <span class="upload__state" aria-live="polite"></span>
+                </div>
+                <span class="field__error" data-error-for="photo"></span>
+              </div>
+            </div>
+            </div>
+            <div class="reg-section field--full"><h3>Personal and visa</h3></div>
+            <div class="field">
+              <label for="f-nationality">What is your nationality? <span class="req">*</span></label>
+              <select id="f-nationality" name="nationality">
+                <option value="">Select your country / territory…</option>
+              </select>
+              <span class="field__error" data-error-for="nationality"></span>
+            </div>
+            <div class="field">
+              <label for="f-dob">What is your date of birth? <span class="req">*</span></label>
+              <input type="date" id="f-dob" name="dob" min="1940-01-01" max="2015-12-31">
+              <span class="field__error" data-error-for="dob"></span>
+            </div>
+            <div class="field field--full">
+              <span class="label" id="l-visa">Do you need VISA support? <span class="req">*</span></span>
+              <div class="choice-group" role="radiogroup" aria-labelledby="l-visa">
+                <label class="check"><input type="radio" name="visa" value="Yes"><span>Yes</span></label>
+                <label class="check"><input type="radio" name="visa" value="No"><span>No</span></label>
+              </div>
+              <span class="hint">Check the <a href="#visa">Visa &amp; entry guide</a> or the VISA booklet to see whether you need a visa to visit Malaysia.</span>
+              <span class="field__error" data-error-for="visa"></span>
+            </div>
+            <div class="reg-section field--full"><h3>Meals and rooms</h3></div>
+            <div class="field field--full">
+              <span class="label" id="l-meals">What are your meal preferences? <span class="req">*</span></span>
+              <div class="choice-group" role="group" aria-labelledby="l-meals">
+                <label class="check"><input type="checkbox" name="meals" value="Vegetarian"><span>Vegetarian</span></label>
+                <label class="check"><input type="checkbox" name="meals" value="Non-Vegetarian"><span>Non-Vegetarian</span></label>
+                <label class="check"><input type="checkbox" name="meals" value="Vegan"><span>Vegan</span></label>
+                <label class="check"><input type="checkbox" name="meals" value="Halal"><span>Halal</span></label>
+                <label class="check"><input type="checkbox" name="meals" value="Lactose Intolerant"><span>Lactose Intolerant</span></label>
+                <label class="check"><input type="checkbox" name="meals" value="Others"><span>Others</span></label>
+              </div>
+              <span class="hint">Choose as many as you like.</span>
+              <span class="field__error" data-error-for="meals"></span>
+            </div>
+            <div class="field field--full" id="wrap-mealOther" hidden>
+              <label for="f-mealOther">Please tell us about your other meal needs <span class="req">*</span></label>
+              <input type="text" id="f-mealOther" name="mealOther" maxlength="200">
+              <span class="field__error" data-error-for="mealOther"></span>
+            </div>
+            <div class="field">
+              <label for="f-room">What are your room preferences? <span class="req">*</span></label>
+              <select id="f-room" name="room">
+                <option value="">Select…</option>
+                <option>Male only</option>
+                <option>Female only</option>
+                <option>Male preferred but can be mixed</option>
+                <option>Female preferred but can be mixed</option>
+                <option>Others</option>
+              </select>
+              <span class="field__error" data-error-for="room"></span>
+            </div>
+            <div class="field" id="wrap-roomOther" hidden>
+              <label for="f-roomOther">Please tell us your other room preference <span class="req">*</span></label>
+              <input type="text" id="f-roomOther" name="roomOther" maxlength="200">
+              <span class="field__error" data-error-for="roomOther"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-allergy">Please mention if you have any allergies</label>
+              <input type="text" id="f-allergy" name="allergy" maxlength="300">
+              <span class="hint">Leave empty if none.</span>
+              <span class="field__error" data-error-for="allergy"></span>
+            </div>
+            <div class="reg-section field--full"><h3>Expectations</h3><p class="reg-section__sub">Optional, but the team loves reading these.</p></div>
+            <div class="field field--full">
+              <label for="f-expAPC">What are your expectations towards APC 2027 in Malaysia?</label>
+              <textarea id="f-expAPC" name="expAPC" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="expAPC"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-expFacis">What are your expectations towards the facis?</label>
+              <textarea id="f-expFacis" name="expFacis" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="expFacis"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-expCC">What are your expectations towards the CC?</label>
+              <textarea id="f-expCC" name="expCC" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="expCC"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-expLogistics">What are your expectations towards the logistics?</label>
+              <textarea id="f-expLogistics" name="expLogistics" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="expLogistics"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-expCulture">What are your expectations towards the Cultural (Malaysia) Night?</label>
+              <textarea id="f-expCulture" name="expCulture" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="expCulture"></span>
+            </div>
+            <div class="field field--full">
+              <span class="label" id="l-postTrip">Are you interested in a post-trip in Malaysia? <span class="req">*</span></span>
+              <div class="choice-group" role="radiogroup" aria-labelledby="l-postTrip">
+                <label class="check"><input type="radio" name="postTrip" value="Yes"><span>Yes</span></label>
+                <label class="check"><input type="radio" name="postTrip" value="No"><span>No</span></label>
+              </div>
+              <span class="field__error" data-error-for="postTrip"></span>
+            </div>
+            <div class="reg-section field--full"><h3>Agreement</h3></div>
+            <div class="field field--full">
+              <span class="label" id="l-media">Do you agree to any media taken during the event in which you appear being used by AIESEC International for internal or external promotion materials? <span class="req">*</span></span>
+              <div class="choice-group" role="radiogroup" aria-labelledby="l-media">
+                <label class="check"><input type="radio" name="media" value="Yes"><span>Yes</span></label>
+                <label class="check"><input type="radio" name="media" value="No"><span>No</span></label>
+              </div>
+              <span class="field__error" data-error-for="media"></span>
+            </div>
+            <div class="reg-section field--full"><h3>Others</h3></div>
+            <div class="field field--full">
+              <label for="f-messageCC">Anything you want to say to the beloved CC team? ☺️</label>
+              <textarea id="f-messageCC" name="messageCC" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="messageCC"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-medical">Please specify if you have any medical conditions that the CC should be aware of</label>
+              <textarea id="f-medical" name="medical" maxlength="1000"></textarea>
+              <span class="field__error" data-error-for="medical"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-excited">How excited are you for APC 2027? <span class="req">*</span></label>
+              <select id="f-excited" name="excited">
+                <option value="">Select…</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+              </select>
+              <span class="hint">1 = a little, 10 = extremely!</span>
+              <span class="field__error" data-error-for="excited"></span>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+        </fieldset>
+
+        <div id="regStatus2" class="reg-status reg-status--error" role="alert" hidden></div>
+
+        <div class="reg-actions">
+          <button type="submit" class="btn btn--cta" id="regSubmit2">Submit registration</button>
+          <button type="button" class="reg-link" id="finishLater">I'll finish this later</button>
+        </div>
+        <p class="reg-hint">Fields marked * are required. Need to change something from step 1? Contact us with your registration ID.</p>
+      </form>
+
+      <!-- ============ SAVED, FINISH LATER ============ -->
+      <div id="regLater" class="reg-success" hidden>
+        <i class="ti ti-clock-check"></i>
+        <h3>Your progress is saved</h3>
+        <p>Thank you, <strong id="laterName"></strong>. Your registration ID is:</p>
+        <span class="reg-id" id="laterId"></span>
+        <p>Please write it down. To finish your registration, come back to this page, choose <em>Continue with your registration ID</em> and enter the ID with your AIESEC email (<strong id="laterEmail"></strong>).</p>
+      </div>
+
+      <!-- ============ ALL DONE ============ -->
+      <div id="regSuccess" class="reg-success" hidden>
+        <i class="ti ti-circle-check"></i>
+        <h3>You're all set!</h3>
+        <p>Thank you, <strong id="successName"></strong>. We've received your registration.</p>
+        <span class="reg-id" id="successId"></span>
+        <p>Our Delegate Servicing team will email you at <strong id="successEmail"></strong> with the next steps. Please also check your spam folder.</p>
+        <p style="font-size:0.85rem;color:var(--muted);">Keep your registration ID. You'll need it if you contact us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block content-block--tint" id="visa" style="max-width:none;">
+    <div style="max-width:712px;margin:0 auto;">
+      <h2>Visa &amp; entry guide</h2>
+      <div class="note">
+        <p><strong>Whether you need a visa depends on your nationality, so please check early.</strong> Visa-free arrangements for some nationalities change from year to year, so always confirm with the official source rather than relying on blogs or old posts.</p>
+      </div>
+      <ul class="list-check">
+        <li><strong>Check your requirement</strong> with the <a href="https://www.imi.gov.my/" target="_blank" rel="noopener">Malaysian Immigration Department</a> (visa requirements by country).</li>
+        <li><strong>If you need a visa,</strong> apply for an eVisa well before travel. We recommend starting at least 4 to 6 weeks before you fly.</li>
+        <li><strong>Invitation letter:</strong> available to registered, fee-paid delegates on request.</li>
+        <li><strong>Malaysia Digital Arrival Card (MDAC):</strong> all foreign visitors must submit it online, free of charge, within 3 days before arrival, at the <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">official MDAC website</a>. Any site that asks you to pay for it is not the official one.</li>
+        <li><strong>Passport:</strong> should be valid for at least 6 months from your arrival date.</li>
+        <li><strong>Yellow fever:</strong> travellers arriving from, or transiting through, countries with yellow fever transmission may need a vaccination certificate. Check the WHO list.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logos">
+          <p class="footer__brand"><img src="assets/logo/logo-white.png" alt="APC 2027" class="footer__logo-img"></p>
+          <!-- Supporter: put the logo at assets/logo/visit-malaysia.png. Hidden automatically if the file is missing. -->
+          <div class="footer__supporter" id="footerSupporter">
+            <span>Supported by</span>
+            <img src="assets/logo/visit-malaysia.png" alt="Visit Malaysia" onerror="this.closest('.footer__supporter').hidden=true">
+          </div>
+        </div>
+        <p>Asia Pacific Conference 2027<br>14&ndash;18 April 2027 &middot; Kuala Lumpur, Malaysia</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="program.html">Program</a>
+        <a href="delegates.html">Delegates</a>
+        <a href="venue.html">Venue &amp; Travel</a>
+        <a href="partners.html">Partners</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>General enquiries &amp; delegate support:<br><a href="mailto:apc-2027-cc-ds-team@aiesec.my">apc-2027-cc-ds-team@aiesec.my</a></p>
+        <p>Partnerships:<br><a href="mailto:apc-2027-sales-team@aiesec.my">apc-2027-sales-team@aiesec.my</a></p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <a class="footer__social" href="https://www.instagram.com/aiesec.apconference/" target="_blank" rel="noopener"><svg class="footer__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@aiesec.apconference</a>
+        <a class="footer__social" href="https://www.linkedin.com/company/aiesec-malaysia-page/mycompany/" target="_blank" rel="noopener"><svg class="footer__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>AIESEC in Malaysia</a>
+        <a class="footer__social" href="https://aiesec.my/" target="_blank" rel="noopener"><svg class="footer__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>aiesec.my</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 AIESEC Asia Pacific Conference 2027. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="https://drive.google.com/file/d/1P0LwAqP7PCg7WOBuppuGVmZUdACFNJDh/view" target="_blank" rel="noopener" id="lnkPrivacyNotice">Privacy Notice</a>
+        <a href="https://drive.google.com/file/d/11fsoFKncBEgBxWX7SfdctMcxn2RvWpP1/view" target="_blank" rel="noopener" id="lnkPrivacyPolicy">Privacy &amp; Cookie Policy (GDPR)</a>
+        <a href="https://drive.google.com/file/d/17i3U65a2zq9bDI1HX4PPlmm2GP2iN4Cc/view" target="_blank" rel="noopener" id="lnkCookies">Website Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       TEPI CHATBOT
+  ========================================= -->
+  <button class="tepi-bot" id="tepiBotToggle" aria-label="Chat with Tepi">
+    <span class="tepi-bot__tail"></span>
+    <span class="tepi-bot__ear tepi-bot__ear--l"></span>
+    <span class="tepi-bot__ear tepi-bot__ear--r"></span>
+    <span class="tepi-bot__snout"></span>
+    <span class="tepi-bot__eye tepi-bot__eye--l"></span>
+    <span class="tepi-bot__eye tepi-bot__eye--r"></span>
+  </button>
+
+  <div class="chat-window" id="chatWindow" hidden>
+    <div class="chat-window__header">
+      <span class="chat-window__avatar">🐾</span>
+      <div>
+        <p class="chat-window__title">Ask Tepi</p>
+        <p class="chat-window__status">Online</p>
+      </div>
+      <button class="chat-window__close" id="chatClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-window__body" id="chatBody">
+      <div class="chat-bubble">Hi! I'm Tepi 🐾 Ask me anything about APC 2027!</div>
+      <div class="chat-quickreplies" id="quickReplies">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
