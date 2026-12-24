@@ -1,0 +1,3 @@
+Tabler Icons are released under the MIT License.
+Copyright (c) 2020-2023 Pawel Kuna.
+https://github.com/tabler/tabler-icons/blob/main/LICENSE
