@@ -1,7 +1,5 @@
 /* =========================================================
    APC 2027 — Homepage Stylesheet
-   Palette: white / gold / red / navy (Malaysia flag colours)
-   Type: Sora (headings), Lato (body text), Sora also for the navigation bar and the big banners (Inter is no longer used)
    ========================================================= */
 
 :root {
@@ -25,7 +23,7 @@
 
   --font-display: 'Sora', sans-serif;
   --font-body: 'Lato', sans-serif;
-  --font-banner: var(--font-display); /* text inside the navigation bar and the big banners: same as the headings (Sora). To use another font, change this line. */
+  --font-banner: var(--font-display); 
 }
 
 * { box-sizing: border-box; }
@@ -168,7 +166,7 @@ img { max-width: 100%; display: block; }
   padding: 40px 24px;
 }
 
-
+ 
 .hero__photo {
   position: absolute;
   inset: 0;
@@ -182,6 +180,7 @@ img { max-width: 100%; display: block; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
 
 .hero__petals {
   position: absolute;
@@ -213,7 +212,6 @@ img { max-width: 100%; display: block; }
 .petal--5 { left: 75%; animation-duration: 15s; animation-delay: -7s; }
 .petal--6 { left: 88%; animation-duration: 18s; animation-delay: -1s; }
 
-
 @media (prefers-reduced-motion: reduce) {
   .hero__photo { animation: none; }
   .petal { animation: none; display: none; }
@@ -228,7 +226,7 @@ img { max-width: 100%; display: block; }
     linear-gradient(0deg, rgba(1,0,102,0.6) 0%, transparent 65%);
 }
 
-
+/* Simple abstract skyline silhouette  */
 .hero__skyline {
   position: absolute;
   bottom: 0;
@@ -825,7 +823,7 @@ img { max-width: 100%; display: block; }
 .list-check li { position: relative; padding-left: 26px; margin-bottom: 10px; font-size: 0.92rem; }
 .list-check li::before { content: "✓"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
 
-/* FAQ accordion (native <details>/<summary>, no JS needed) */
+/* FAQ accordion */
 .faq-list { max-width: 720px; margin: 0 auto; padding: 0 24px 56px; }
 
 .faq-item { border-bottom: 1px solid rgba(1,0,102,0.1); padding: 18px 0; }
@@ -907,6 +905,7 @@ img { max-width: 100%; display: block; }
    Content-draft components
    ========================================================= */
 
+/* Yellow dashed tag marking info that still needs confirming. */
 .confirm {
   display: inline-block;
   background: #FFF1B8;
@@ -1172,6 +1171,7 @@ button.btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; }
 .place-card h3, .place-card p { padding-left: 18px; padding-right: 18px; }
 .place-card h3 { padding-top: 16px; }
 .place-card p { padding-bottom: 18px; }
+/* Photo spot: replace the icon with <img src="assets/places/name.jpg" alt="..."> (800 x 500 px) */
 .place-card__img { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--navy-soft), var(--gold-soft)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .place-card__img .ti { font-size: 2.2rem; color: var(--navy); opacity: 0.5; }
 .place-card__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -1296,7 +1296,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 }
 
 
-/* -------------------- Photos (all optional: the page looks fine until a photo is added) -------------------- */
+/* -------------------- Photos-------------------- */
 /* Home hero */
 .hero__real-photo { position: absolute; inset: 0; opacity: 0; background-size: cover; background-position: center; transition: opacity .6s; }
 .hero.has-photo .hero__real-photo {
@@ -1330,7 +1330,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 @media (max-width: 640px) { .parallax-band { height: 280px; } }
 
 
-/* -------------------- Tepi mascot image (assets/tepi/tepi.png) -------------------- */
+/* -------------------- Tepi mascot image -------------------- */
 .has-tepi .tepi-bot {
   background: var(--tepi-icon) center / contain no-repeat;
   border: 0;
@@ -1355,7 +1355,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 }
 
 
-/* -------------------- Registration form: radio / checkbox groups, size chart -------------------- */
+/* -------------------- Registration form -------------------- */
 .field .label { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
 .choice-group { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
 .choice-group .check { align-items: center; }
@@ -1366,7 +1366,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 .size-chart img:not([hidden]) + .hint { display: none; }
 
 
-/* -------------------- Live panel: totals on the left, chart on the right -------------------- */
+/* -------------------- Live panel -------------------- */
 .live { max-width: var(--max-width); margin: 0 auto; padding: 48px 24px 16px; }
 .live__inner { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: stretch; }
 .live__inner > [hidden] { display: none; }
@@ -1409,7 +1409,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 .country-chart__row:first-child .country-chart__bar { background: var(--red); }
 .country-chart__count { font-weight: 900; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Vertical columns (set CHART_STYLE = "vertical" in js/script.js) */
+/* Vertical columns */
 .country-chart__list--vertical {
   display: flex;
   align-items: stretch;
@@ -1591,6 +1591,8 @@ html:not(.has-tepi) .flip__tepi::after { content: "T"; position: absolute; inset
 html.has-tepi .flip__tepi { background-image: var(--tepi-icon); }
 @media (prefers-reduced-motion: reduce) { .flip__inner { transition: none; } }
 @media (max-width: 380px) { .flip-grid { gap: 10px; } .flip { height: 140px; } }
+
+/* Team photos */
 .member__avatar.has-photo { background: var(--photo) center top / cover no-repeat; }
 .member__avatar.has-photo span { display: none; }
 
@@ -1798,7 +1800,7 @@ html.has-tepi .soon__face b { display: none; }
 html.has-tepi-flip .flip__tepi { background: var(--tepi-flip) center / contain no-repeat; }
 html.has-tepi-flip .flip__tepi::after { content: none; }
 
-/* -------------------- About page: soft coloured cards (page background stays white) -------------------- */
+/* -------------------- About page: soft coloured cards  -------------------- */
 .about-theme { display: inline-block; background: #fff3bf; border-left: 4px solid var(--gold); border-radius: 8px; padding: 10px 16px; color: var(--navy); }
 .facts { gap: 12px; border: none; background: none; box-shadow: none; }
 .facts__item { border: none !important; border-radius: var(--radius-md); }
@@ -1824,3 +1826,6 @@ html.has-tepi-flip .flip__tepi::after { content: none; }
 .music-btn.is-on .music-btn__waves { display: block; }
 .music-btn.is-on { color: var(--gold); }
 @media (max-width: 560px) { .music-btn { left: 12px; bottom: 16px; width: 42px; height: 42px; } }
+
+/* Team grid that wraps as 4 + 2 (Sales) */
+.member-grid--four { max-width: 848px; margin-left: auto; margin-right: auto; }
