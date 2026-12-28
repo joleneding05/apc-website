@@ -1,5 +1,5 @@
 /* =========================================================
-   APC 2027 — Site scripts
+   APC 2027 — Site scripts 
    ========================================================= */
 
 /* ---------- 1. Countdown timer ---------- */
@@ -7,7 +7,7 @@ const REGISTRATION_OPENS = new Date((typeof APC_CONFIG !== "undefined" && APC_CO
 const OPENS_TEXT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }).format(REGISTRATION_OPENS);
 document.querySelectorAll(".js-opens-date").forEach(function (el) { el.textContent = OPENS_TEXT; });
 
-
+.
 const CONFERENCE_START = new Date("2027-04-14T00:00:00+08:00");
 
 function updateCountdown() {
@@ -17,7 +17,7 @@ function updateCountdown() {
   const secsEl = document.getElementById("cd-secs");
   const captionEl = document.getElementById("cd-caption");
 
-  // Inner pages have no countdown widget
+  // Inner pages have no countdown widget, so quietly skip them.
   if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
   const now = new Date();
@@ -240,9 +240,7 @@ if (tepiToggle && chatWindow && chatClose && chatBody && quickReplies) {
 
 
 /* =========================================================
-   Photos
-   ========================================================= */
-
+   Photos: */
 (function () {
   const EXTS = ["jpg", "jpeg", "png", "webp", "JPG", "PNG"];
   function find(path, found) {
@@ -269,13 +267,13 @@ if (tepiToggle && chatWindow && chatClose && chatBody && quickReplies) {
       if (gallery) gallery.hidden = false;
     });
   });
-  // Tepi mascot icon
+  // Tepi mascot icon: put it at assets/tepi/tepi.png (or .webp / .jpg)
   find("assets/tepi/tepi.png", function (url) {
     const root = document.documentElement;
     root.style.setProperty("--tepi-icon", 'url("' + url + '")');
     root.classList.add("has-tepi");
   });
-  // Optional separate Tepi picture just for the flip cards
+  // Optional separate Tepi picture just for the flip cards on the About page: assets/tepi/tepi-flip.png
   find("assets/tepi/tepi-flip.png", function (url) {
     const root = document.documentElement;
     root.style.setProperty("--tepi-flip", 'url("' + url + '")');
@@ -287,7 +285,7 @@ if (tepiToggle && chatWindow && chatClose && chatBody && quickReplies) {
 })();
 
 
-/* Highlights carousel */
+/* Highlights carousel: the arrow buttons scroll one card at a time */
 (function () {
   const track = document.querySelector(".hl__track");
   if (!track) return;
@@ -300,7 +298,7 @@ if (tepiToggle && chatWindow && chatClose && chatBody && quickReplies) {
 })();
 
 
-/* Flip cards  */
+/* Flip cards */
 document.querySelectorAll(".flip").forEach(function (card) {
   card.addEventListener("click", function () {
     const on = card.classList.toggle("is-flipped");
@@ -309,7 +307,7 @@ document.querySelectorAll(".flip").forEach(function (card) {
 });
 
 
-/* Home hero video*/
+/* Home hero video */
 (function () {
   const video = document.getElementById("heroVideo");
   if (!video) return;
@@ -335,7 +333,7 @@ document.querySelectorAll(".flip").forEach(function (card) {
 })();
 
 
-/* Tepi construction videos */
+/* Tepi construction video */
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("video.soon__video").forEach(function (v) { // only real videos; a GIF <img> needs no handler
@@ -346,7 +344,7 @@ document.querySelectorAll(".flip").forEach(function (card) {
 })();
 
 
-/* Home hero slideshow */
+/* Home hero slideshow*/
 (function () {
   const slides = Array.prototype.slice.call(document.querySelectorAll(".hero__slide"));
   if (!slides.length) return;
@@ -366,7 +364,7 @@ document.querySelectorAll(".flip").forEach(function (card) {
   }
   function next() { if (!paused && !reduce && !saveData) show(index + 1); }
 
-
+  // The pictures are found one by one, so wait a moment, then start with the first one that loaded
   let tries = 0;
   const starter = setInterval(function () {
     tries++;
@@ -456,4 +454,60 @@ document.querySelectorAll(".flip").forEach(function (card) {
   ["pointerdown", "keydown", "touchstart"].forEach(function (n) { document.addEventListener(n, firstTouch, true); });
   audio.addEventListener("play", render);
   audio.addEventListener("pause", render);
+})();
+
+
+/* ---------- 7. Visitor statistics (Umami, no cookies) ---------- */
+(function () {
+  const WEBSITE_ID = "c5fcf9ae-992f-4fda-a119-2205b1dd1481";
+  const DOMAINS = "joleneding05.github.io,apc2027.aiesec.my";
+  if (!document.querySelector('script[data-website-id="' + WEBSITE_ID + '"]')) {
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://cloud.umami.is/script.js";
+    s.setAttribute("data-website-id", WEBSITE_ID);
+    s.setAttribute("data-domains", DOMAINS);
+    s.setAttribute("data-do-not-track", "true");
+    document.head.appendChild(s);
+  }
+
+  function track(name, data) {
+    try { if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data); } catch (e) {}
+  }
+  const page = function () { return (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index"; };
+
+
+  const RULES = [
+    ['a[href*="delegates.html#register"]', "click-register"],
+    ["#proposalLink", "click-view-proposal"],
+    ["#bookLink, #bookLink2", "click-book-meeting"],
+    ['a[href^="mailto:apc-2027-sales-team"]', "click-email-sales"],
+    ['a[href^="mailto:apc-2027-cc-ds-team"]', "click-email-delegate-support"],
+    [".hl__more", "click-highlight-see-more"],
+    [".sponsors__more", "click-become-partner"],
+    [".footer__social", "click-social-link"],
+    ["#lnkPrivacyNotice, #lnkPrivacyPolicy, #lnkCookies", "click-legal-link"],
+    ["#tepiBotToggle", "click-open-chatbot"],
+    ["#demoFile + *, .pt-demo__pick", "click-logo-demo"],
+    ["[data-zoom]", "click-partner-slide"],
+    ["#regSubmit", "click-registration-next"],
+    ["#regSubmit2", "click-registration-submit"],
+    [".music-btn", "click-music-button"]
+  ];
+
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest && e.target.closest("a, button, label");
+    if (!el) return;
+    for (let i = 0; i < RULES.length; i++) {
+      if (el.matches(RULES[i][0])) {
+        const data = { page: page() };
+        if (RULES[i][1] === "click-highlight-see-more") {
+          const h = el.closest("article") && el.closest("article").querySelector("h3");
+          if (h) data.highlight = h.textContent.trim();
+        }
+        track(RULES[i][1], data);
+        return;
+      }
+    }
+  }, true);
 })();
