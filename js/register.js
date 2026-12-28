@@ -1,5 +1,10 @@
 /* =========================================================
-   APC 2027 — Two-step registration form 
+   APC 2027 — Two-step registration form (delegates.html only)
+   Step 1 (About you, including the photo) is saved to the Google Sheet when the delegate clicks Next, and
+   returns a registration ID. The photo is then uploaded to a Google Drive folder straight away.
+   Step 2 (Preferences and expectations) is added to the same row when it is submitted, and finishes the
+   registration. A delegate can leave after step 1 and come back with their ID + email.
+   Settings live in js/config.js. Field names must match google-apps-script/Code.gs.
    ========================================================= */
 
 (function () {
@@ -14,7 +19,7 @@
   const steps = document.getElementById("regSteps");
 
   const SCRIPT_URL = (typeof APC_CONFIG !== "undefined" && APC_CONFIG.SCRIPT_URL) || "";
-  const OPENS = REGISTRATION_OPENS;
+  const OPENS = REGISTRATION_OPENS; // set in js/config.js (REGISTRATION_OPENS)
 
   // Team testing before launch: open delegates.html?test=1 to unlock the form.
   const testMode = new URLSearchParams(window.location.search).get("test") === "1";
@@ -27,8 +32,8 @@
   let photoOnly = false;   // true when someone comes back with only the photo missing
   let uploading = false;
 
-  const MAX_FILE_MB = 4; 
-  const MAX_IMAGE_SIDE = 1600; 
+  const MAX_FILE_MB = 4; // keep in sync with MAX_FILE_MB in Code.gs
+  const MAX_IMAGE_SIDE = 1600; // photos are shrunk to this many pixels before uploading
 
   /* ---------- Locked until registration opens ---------- */
   if (!isOpen) {
@@ -37,7 +42,7 @@
     notice.hidden = false;
     notice.textContent =
       "Registration opens on " + OPENS_TEXT + ". The form will unlock automatically. You can read through the questions in the meantime.";
-    // Unlock by itself the moment registration opens
+    // Unlock by itself the moment registration opens, even if this page is already open
     const unlockTimer = setInterval(function () {
       if (new Date() >= OPENS) { clearInterval(unlockTimer); window.location.reload(); }
     }, 5000);
@@ -91,7 +96,7 @@
     form.addEventListener("change", clearError);
     function clearError(e) {
       const name = e.target && e.target.name;
-      if (!name || e.target.type === "file") return; 
+      if (!name || e.target.type === "file") return; // file inputs manage their own messages
       const el = form.querySelector('[data-error-for="' + name + '"]');
       if (el) {
         el.textContent = "";
@@ -101,7 +106,7 @@
     }
   });
 
-  // Fill the nationality dropdown
+  // Fill the nationality dropdown from js/countries.js
   (function () {
     const sel = form2.elements.nationality;
     if (!sel || typeof APC_COUNTRIES === "undefined") return;
@@ -146,7 +151,6 @@
     if (!val(form1, "preferred")) e.preferred = "Enter the name you like to be called.";
     if (!val(form1, "gender")) e.gender = "Choose an answer.";
     if (!val(form1, "region")) e.region = "Choose your region.";
-    if (!val(form1, "entity")) e.entity = "Enter your entity.";
     if (!val(form1, "role")) e.role = "Choose your role.";
     if (needsFunction(val(form1, "role")) && !val(form1, "function")) {
       e.function = "Choose your function.";
@@ -223,6 +227,8 @@
     const controller = new AbortController();
     const timer = setTimeout(function () { controller.abort(); }, 25000);
     try {
+      // text/plain keeps this a "simple" request, which Google Apps Script accepts
+      // from any website. The script still parses the body as JSON.
       const response = await fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -262,6 +268,7 @@
     document.getElementById("register").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // opts.photoOnly: the delegate's answers are saved already and only the photo is missing
   function openStep2(banner, opts) {
     photoOnly = Boolean(opts && opts.photoOnly);
     document.getElementById("step2Id").textContent = me.id;
@@ -296,7 +303,7 @@
 
     // 1) Save the answers (only once: if this already worked and only the photo failed, we skip it)
     if (!me.id) {
-      const payload = collect(form1, ["name", "preferred", "gender", "region", "entity", "role", "function",
+      const payload = collect(form1, ["name", "preferred", "gender", "region", "role", "function",
         "aiesecEmail", "phone", "telegram"]);
       payload.action = "step1";
       payload.consent = val(form1, "consent") === "Yes";
@@ -416,7 +423,8 @@
     return ok;
   });
 
-  // Tells the server the delegate has finished. 
+  // Tells the server the delegate has finished. It checks that everything is really there and sends the
+  // "registration submitted" email.
   async function finishRegistration(statusBox) {
     const result = await send({ action: "complete", id: me.id, email: me.email, website: "" });
     if (!(result && result.ok)) {
@@ -457,7 +465,7 @@
     });
   }
 
-  // Draws the picture smaller onto a canvas and returns it as a JPEG.
+  // Draws the picture smaller onto a canvas and returns it as a JPEG. Phone photos are often 5 MB or more.
   async function shrinkImage(file, quality) {
     let bitmap;
     if (window.createImageBitmap) {
@@ -476,7 +484,7 @@
     canvas.width = Math.max(1, Math.round(w * scale));
     canvas.height = Math.max(1, Math.round(h * scale));
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff"; 
+    ctx.fillStyle = "#fff"; // PNGs with see-through areas would turn black as JPEGs
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     return new Promise(function (resolve, reject) {
