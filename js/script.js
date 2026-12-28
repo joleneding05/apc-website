@@ -7,7 +7,6 @@ const REGISTRATION_OPENS = new Date((typeof APC_CONFIG !== "undefined" && APC_CO
 const OPENS_TEXT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }).format(REGISTRATION_OPENS);
 document.querySelectorAll(".js-opens-date").forEach(function (el) { el.textContent = OPENS_TEXT; });
 
-.
 const CONFERENCE_START = new Date("2027-04-14T00:00:00+08:00");
 
 function updateCountdown() {
