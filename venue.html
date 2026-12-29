@@ -44,27 +44,15 @@
 
 
   <section class="content-block">
-    <h2>Venue</h2>
-    <div class="soon-mini">
-      <img class="soon__video" src="assets/tepi/tepi-construction.gif" alt="Tepi at work">
-      <div class="soon-mini__text">
-        <div class="soon__sign">UNDER<br>CONSTRUCTION</div>
-        <h3>Venue details coming soon</h3>
-        <p>We are finalising the venue and the full address. Tepi will share them here as soon as they are confirmed.</p>
-      </div>
+    <h2>Venue &amp; accommodation</h2>
+    <p><strong>Brisdale International Hotel Kuala Lumpur</strong> is both our conference venue and where delegates stay.</p>
+    <p><strong>Address:</strong> 65, Jalan Haji Hussein, off Jalan Tuanku Abdul Rahman, 50300 Kuala Lumpur.</p>
+    <p>Your registration fee includes accommodation. More details on rooms will be shared closer to the conference.</p>
+    <div style="position:relative;max-width:712px;aspect-ratio:4/3;margin-top:20px;border-radius:16px;overflow:hidden;background:#F3F4FA;border:1px solid #E3E5F0;">
+      <button type="button" id="mapLoad" class="btn btn--primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);">Show map</button>
+      <iframe id="mapFrame" title="Map of Brisdale International Hotel Kuala Lumpur" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.7287823372867!2d101.69679127516648!3d3.1659823968093574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc49b9cc68c185%3A0xa0e1f0f6a1088249!2sBrisdale%20International%20Hotel%20Kuala%20Lumpur!5e0!3m2!1sen!2smy!4v1798548245916!5m2!1sen!2smy" style="display:none;border:0;width:100%;height:100%;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-  </section>
-
-  <section class="content-block" style="padding-top:0;">
-    <h2>Accommodation</h2>
-    <div class="soon-mini">
-      <img class="soon__video" src="assets/tepi/tepi-construction.gif" alt="Tepi at work">
-      <div class="soon-mini__text">
-        <div class="soon__sign">UNDER<br>CONSTRUCTION</div>
-        <h3>Accommodation details coming soon</h3>
-        <p>Partner hotels, rates and how to book are being arranged. Check back soon.</p>
-      </div>
-    </div>
+    <p style="font-size:14px;margin-top:10px;">The map loads from Google only when you tap Show map. <a href="https://www.google.com/maps/search/?api=1&amp;query=Brisdale+International+Hotel+Kuala+Lumpur" target="_blank" rel="noopener">Open in Google Maps</a></p>
   </section>
 
   <section class="content-block content-block--tint" style="max-width:none;">
@@ -72,11 +60,14 @@
       <h2>Getting here</h2>
       <ul class="list-check">
         <li><strong>By air:</strong> Kuala Lumpur International Airport (KLIA) and KLIA2 are the main gateways.</li>
-        <li><strong>Airport to city:</strong> the KLIA Ekspres train runs to KL Sentral, and taxis and Grab (the ride-hailing app) are widely used.</li>
+        <li><strong>Nearest station:</strong> Chow Kit Monorail Station, about 300 m from the hotel, a short walk. PWTC LRT Station is about 750 m away.</li>
+        <li><strong>Airport to hotel by train:</strong> take the KLIA Ekspres to KL Sentral (about 30 minutes), then the KL Monorail from KL Sentral to Chow Kit (about 20 minutes, no change needed), then walk to the hotel.</li>
+        <li><strong>By Grab or taxi:</strong> ask for Brisdale International Hotel, Jalan Haji Hussein, off Jalan Tuanku Abdul Rahman. Grab is widely used and easy to book from the airport.</li>
         <li><strong>Official airport transfer:</strong> To Be Announced</li>
       </ul>
+      <p>The streets around the hotel are lively with Chow Kit market stalls, so allow a little extra time if you are walking with luggage.</p>
       <h3>Getting around</h3>
-      <p>Grab is the easiest option for most delegates. KL also has the LRT, MRT, monorail and KTM commuter trains, and the Touch 'n Go card or e-wallet works across most public transport.</p>
+      <p>Grab is the easiest option for most delegates. From Chow Kit, the KL Monorail also takes you to Bukit Bintang and KL Sentral. KL also has the LRT, MRT, monorail and KTM commuter trains, and the Touch 'n Go card or e-wallet works across most public transport.</p>
     </div>
   </section>
 
@@ -183,6 +174,13 @@
     </div>
   </div>
 
+  <script>
+    (function () {
+      var btn = document.getElementById("mapLoad"), f = document.getElementById("mapFrame");
+      if (!btn || !f) return;
+      btn.addEventListener("click", function () { f.src = f.getAttribute("data-src"); f.style.display = "block"; btn.style.display = "none"; });
+    })();
+  </script>
   <script src="js/config.js"></script>
   <script src="js/script.js"></script>
 </body>
