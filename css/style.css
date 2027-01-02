@@ -23,7 +23,7 @@
 
   --font-display: 'Sora', sans-serif;
   --font-body: 'Lato', sans-serif;
-  --font-banner: var(--font-display); 
+  --font-banner: var(--font-display);
 }
 
 * { box-sizing: border-box; }
