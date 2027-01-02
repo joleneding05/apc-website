@@ -8,7 +8,10 @@
   <title>About | Asia Pacific Conference 2027</title>
   <meta name="description" content="About the Asia Pacific Conference 2027, AIESEC, and Malaysia, the host country.">
 
+  <!-- Fonts and icons are hosted on this site (css/fonts.css), so visitors' browsers never contact Google or Cloudflare -->
   <link rel="stylesheet" href="css/fonts.css">
+
+  
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,11 +22,11 @@
 
       <nav class="navbar__links" id="navLinks">
         <a href="about.html" aria-current="page">About</a>
+        <a href="team.html">Team</a>
         <a href="program.html">Program</a>
         <a href="delegates.html">Delegates</a>
         <a href="venue.html">Venue &amp; Travel</a>
         <a href="partners.html">Partners</a>
-        <a href="team.html">Team</a>
         <a href="faq.html">FAQ</a>
       </nav>
 
@@ -38,14 +41,14 @@
   <section class="page-header" data-photo="assets/headers/about.jpg">
     <p class="eyebrow">About APC 2027</p>
     <h1>A regional gathering, rooted in Malaysian heart</h1>
-    <p>Our theme, our movement,<br> and the country hosting you this April.</p>
+    <p>Our theme, our movement, and the country hosting you this April.</p>
   </section>
 
   <!-- ABOUT APC -->
   <section class="content-block">
     <h2>About APC 2027</h2>
     <p>The Asia Pacific Conference brings AIESEC members from across the region together for several days of learning, collaboration and celebration. In 2027, it comes to Kuala Lumpur, Malaysia.</p>
-    <p class="about-theme"><strong>Theme:</strong> For A United Asia Pacific</p>
+    <p class="about-tagline"><span class="about-tagline__label">Tagline</span><span class="about-tagline__text">For A United Asia Pacific</span></p>
     <h3>What we aim to do</h3>
     <ul class="list-check">
       <li>Strengthen collaboration between AIESEC entities across Asia Pacific</li>
@@ -64,7 +67,7 @@
   <!-- MALAYSIA AT A GLANCE -->
   <section class="malaysia-hero">
     <p class="eyebrow eyebrow--dark">Your host country</p>
-    <h2>Welcome to Malaysia!</h2>
+    <h2>Welcome to Malaysia</h2>
     <p>A country where mosques, temples and churches share the same street, where breakfast might be Malay, Chinese or Indian, and where you can go from skyscraper to rainforest in under an hour.</p>
   </section>
 
@@ -72,7 +75,7 @@
     <div class="facts__item"><p class="facts__value">34M+</p><p class="facts__label">people</p></div>
     <div class="facts__item"><p class="facts__value">13 + 3</p><p class="facts__label">states and federal territories</p></div>
     <div class="facts__item"><p class="facts__value">UTC+8</p><p class="facts__label">same time as Singapore and Beijing</p></div>
-    <div class="facts__item"><p class="facts__value">MYR</p><p class="facts__label">Malaysian Ringgit</p></div>
+    <div class="facts__item"><p class="facts__value">RM</p><p class="facts__label">Malaysian Ringgit</p></div>
   </div>
 
   <div class="split">
@@ -96,7 +99,7 @@
   <!-- PLACES -->
   <section class="content-block" style="padding-bottom:8px;max-width:none;text-align:center;">
     <h2>Places worth knowing</h2>
-    <p style="max-width:620px;margin:0 auto 12px;">Kuala Lumpur alone could fill your free time. If you're staying a few extra days, here is where to go next. </p>
+    <p style="max-width:620px;margin:0 auto 12px;">Kuala Lumpur alone could fill your free time. If you're staying a few extra days, here is where to go next. <span class="confirm">CONFIRM: which places are close to the venue, and whether the committee will offer any post-conference trips, from Special Events and Logistics</span></p>
   </section>
 
   <section class="place-group">
@@ -345,7 +348,7 @@
   </footer>
 
   <!-- =========================================
-       TEPI CHATBOT
+       TEPI CHATBOT (rule-based FAQ widget; answers live in js/script.js)
   ========================================= -->
   <button class="tepi-bot" id="tepiBotToggle" aria-label="Chat with Tepi">
     <span class="tepi-bot__tail"></span>
@@ -368,6 +371,7 @@
     <div class="chat-window__body" id="chatBody">
       <div class="chat-bubble">Hi! I'm Tepi 🐾 Ask me anything about APC 2027!</div>
       <div class="chat-quickreplies" id="quickReplies">
+        <!-- Buttons are generated from js/script.js so the FAQ list lives in one place -->
       </div>
     </div>
   </div>
