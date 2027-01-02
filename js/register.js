@@ -1,10 +1,5 @@
 /* =========================================================
    APC 2027 — Two-step registration form (delegates.html only)
-   Step 1 (About you, including the photo) is saved to the Google Sheet when the delegate clicks Next, and
-   returns a registration ID. The photo is then uploaded to a Google Drive folder straight away.
-   Step 2 (Preferences and expectations) is added to the same row when it is submitted, and finishes the
-   registration. A delegate can leave after step 1 and come back with their ID + email.
-   Settings live in js/config.js. Field names must match google-apps-script/Code.gs.
    ========================================================= */
 
 (function () {
