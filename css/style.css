@@ -166,7 +166,8 @@ img { max-width: 100%; display: block; }
   padding: 40px 24px;
 }
 
- 
+/* Replace this with: background-image: url('../assets/hero-photo.jpg');
+   background-size: cover; background-position: center; */
 .hero__photo {
   position: absolute;
   inset: 0;
@@ -181,7 +182,7 @@ img { max-width: 100%; display: block; }
   100% { background-position: 0% 50%; }
 }
 
-
+/* Floating hibiscus petals: continuous, staggered, gently drifting upward */
 .hero__petals {
   position: absolute;
   inset: 0;
@@ -212,12 +213,14 @@ img { max-width: 100%; display: block; }
 .petal--5 { left: 75%; animation-duration: 15s; animation-delay: -7s; }
 .petal--6 { left: 88%; animation-duration: 18s; animation-delay: -1s; }
 
+/* Respect people who've asked their system to reduce motion */
 @media (prefers-reduced-motion: reduce) {
   .hero__photo { animation: none; }
   .petal { animation: none; display: none; }
 }
 
-
+/* Duotone wash — this is the layer that recreates the "reference photo" look
+   on top of a real photograph once one is added to .hero__photo */
 .hero__gradient {
   position: absolute;
   inset: 0;
@@ -226,7 +229,7 @@ img { max-width: 100%; display: block; }
     linear-gradient(0deg, rgba(1,0,102,0.6) 0%, transparent 65%);
 }
 
-/* Simple abstract skyline silhouette  */
+/* Simple abstract skyline silhouette (KL-inspired towers). Purely decorative. */
 .hero__skyline {
   position: absolute;
   bottom: 0;
@@ -444,7 +447,8 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 
-
+/* Approximated batik-style texture using layered radial dots.
+   Swap for a real batik/songket motif graphic when available. */
 .tepi-card__pattern {
   position: absolute;
   inset: 0;
@@ -458,6 +462,22 @@ img { max-width: 100%; display: block; }
 .tepi-card__text h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 6px; }
 .tepi-card__text p { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0; }
 
+/* -------------------- SDG strip -------------------- */
+
+.sdg { text-align: center; padding-top: 0; padding-bottom: 0; }
+
+.sdg__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.sdg__chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+.sdg__chip { width: 34px; height: 34px; border-radius: 8px; display: inline-block; }
 
 /* -------------------- Sponsors -------------------- */
 
@@ -823,7 +843,7 @@ img { max-width: 100%; display: block; }
 .list-check li { position: relative; padding-left: 26px; margin-bottom: 10px; font-size: 0.92rem; }
 .list-check li::before { content: "✓"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
 
-/* FAQ accordion */
+/* FAQ accordion (native <details>/<summary>, no JS needed) */
 .faq-list { max-width: 720px; margin: 0 auto; padding: 0 24px 56px; }
 
 .faq-item { border-bottom: 1px solid rgba(1,0,102,0.1); padding: 18px 0; }
@@ -905,7 +925,9 @@ img { max-width: 100%; display: block; }
    Content-draft components
    ========================================================= */
 
-/* Yellow dashed tag marking info that still needs confirming. */
+/* Yellow dashed tag marking info that still needs confirming.
+   Find them all with: Ctrl+Shift+F, search  class="confirm"
+   Remove each one once the real info is in. */
 .confirm {
   display: inline-block;
   background: #FFF1B8;
@@ -1296,7 +1318,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 }
 
 
-/* -------------------- Photos-------------------- */
+/* -------------------- Photos (all optional: the page looks fine until a photo is added) -------------------- */
 /* Home hero */
 .hero__real-photo { position: absolute; inset: 0; opacity: 0; background-size: cover; background-position: center; transition: opacity .6s; }
 .hero.has-photo .hero__real-photo {
@@ -1330,7 +1352,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 @media (max-width: 640px) { .parallax-band { height: 280px; } }
 
 
-/* -------------------- Tepi mascot image -------------------- */
+/* -------------------- Tepi mascot image (assets/tepi/tepi.png) -------------------- */
 .has-tepi .tepi-bot {
   background: var(--tepi-icon) center / contain no-repeat;
   border: 0;
@@ -1355,7 +1377,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 }
 
 
-/* -------------------- Registration form -------------------- */
+/* -------------------- Registration form: radio / checkbox groups, size chart -------------------- */
 .field .label { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
 .choice-group { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
 .choice-group .check { align-items: center; }
@@ -1366,7 +1388,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 .size-chart img:not([hidden]) + .hint { display: none; }
 
 
-/* -------------------- Live panel -------------------- */
+/* -------------------- Live panel: totals on the left, chart on the right -------------------- */
 .live { max-width: var(--max-width); margin: 0 auto; padding: 48px 24px 16px; }
 .live__inner { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: stretch; }
 .live__inner > [hidden] { display: none; }
@@ -1409,7 +1431,7 @@ a.member__tg:hover { background: var(--gold-soft); border-color: var(--gold); }
 .country-chart__row:first-child .country-chart__bar { background: var(--red); }
 .country-chart__count { font-weight: 900; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Vertical columns */
+/* Vertical columns (set CHART_STYLE = "vertical" in js/script.js) */
 .country-chart__list--vertical {
   display: flex;
   align-items: stretch;
@@ -1592,7 +1614,7 @@ html.has-tepi .flip__tepi { background-image: var(--tepi-icon); }
 @media (prefers-reduced-motion: reduce) { .flip__inner { transition: none; } }
 @media (max-width: 380px) { .flip-grid { gap: 10px; } .flip { height: 140px; } }
 
-/* Team photos */
+/* Team photos: a file at assets/team/<name>.jpg replaces the initials */
 .member__avatar.has-photo { background: var(--photo) center top / cover no-repeat; }
 .member__avatar.has-photo span { display: none; }
 
@@ -1800,7 +1822,7 @@ html.has-tepi .soon__face b { display: none; }
 html.has-tepi-flip .flip__tepi { background: var(--tepi-flip) center / contain no-repeat; }
 html.has-tepi-flip .flip__tepi::after { content: none; }
 
-/* -------------------- About page: soft coloured cards  -------------------- */
+/* -------------------- About page: soft coloured cards (page background stays white) -------------------- */
 .about-theme { display: inline-block; background: #fff3bf; border-left: 4px solid var(--gold); border-radius: 8px; padding: 10px 16px; color: var(--navy); }
 .facts { gap: 12px; border: none; background: none; box-shadow: none; }
 .facts__item { border: none !important; border-radius: var(--radius-md); }
@@ -1827,5 +1849,129 @@ html.has-tepi-flip .flip__tepi::after { content: none; }
 .music-btn.is-on { color: var(--gold); }
 @media (max-width: 560px) { .music-btn { left: 12px; bottom: 16px; width: 42px; height: 42px; } }
 
-/* Team grid that wraps as 4 + 2 (Sales) */
+/* Team grid that wraps as 4 + 2 (add class "member-grid--four" next to "member-grid"): 4 cards of 200px + 3 gaps of 16px */
 .member-grid--four { max-width: 848px; margin-left: auto; margin-right: auto; }
+
+
+/* -------------------- Jan 2027 updates -------------------- */
+
+/* Delegates: Delegate Booklet call-out above the registration form */
+.booklet { max-width: 712px; margin: 28px auto; text-align: center; background: #fff9db; border: 2px solid var(--gold); border-radius: 20px; padding: 28px 24px; }
+.booklet__note { margin: 0 0 18px; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.35; font-weight: 800; color: var(--navy); }
+.booklet__btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.25rem; padding: 20px 44px; }
+@media (max-width: 520px) { .booklet__btn { width: 100%; padding: 18px 20px; font-size: 1.1rem; } .booklet__note { font-size: 1.15rem; } }
+
+/* FAQ: links inside answers are blue and underlined so they are easy to spot */
+.faq-item p a { color: #1a4fd6; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.faq-item p a:hover { color: #0f3399; }
+
+/* About: tagline (was "Theme"), italic display style */
+.about-tagline { margin: 22px 0; padding: 6px 0 6px 20px; border-left: 4px solid var(--gold); }
+.about-tagline__label { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.about-tagline__text { display: block; margin-top: 4px; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.2; color: var(--navy); }
+
+/* About: the four Malaysia facts, light yellow so they stand out from the white page */
+.facts__item { border: none !important; border-bottom: 3px solid var(--gold) !important; box-shadow: 0 8px 20px rgba(1,0,102,0.10); }
+.facts__item:nth-child(n) { background: #fff6cc; }
+.facts__value { color: var(--navy); }
+.facts__label { color: #4a4f7a; }
+
+/* Home: conference highlights, white text on all cards (the gold card gets a deeper wash so white stays readable) */
+.hl__card--gold { --wash: #946b00; }
+.hl__card .hl__date, .hl__card .hl__text h3, .hl__card .hl__more,
+.hl__card--gold .hl__date, .hl__card--gold .hl__text h3, .hl__card--gold .hl__more { color: #ffffff; }
+.hl__text { text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
+
+
+/* -------------------- Venue & Travel page (photo bands, cards, weather) -------------------- */
+.v-wrap { max-width: var(--max-width); margin: 0 auto; padding: 56px 24px; }
+.v-wrap--tint { max-width: none; background: #f6f6fc; }
+.v-wrap--tint > .v-inner { max-width: var(--max-width); margin: 0 auto; }
+.v-title { margin: 0 0 8px; }
+.v-sub { margin: 0 0 28px; color: var(--ink); font-size: 1.05rem; max-width: 640px; }
+
+/* Photo band that opens each section: navy gradient by default, your photo when it is uploaded */
+.vband { position: relative; display: grid; place-items: center; text-align: center; min-height: 230px; padding: 56px 24px; color: var(--white); background: linear-gradient(135deg, var(--navy) 0%, #3a1c6b 60%, #7a1257 100%); background-size: cover; background-position: center; }
+.vband.has-photo { background-image: linear-gradient(rgba(1,0,102,0.58), rgba(1,0,102,0.74)), var(--photo); }
+.vband h2 { margin: 8px 0 6px; color: var(--white); font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.vband p { margin: 0 auto; max-width: 560px; color: rgba(255,255,255,0.88); }
+.vband .eyebrow { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+/* Venue intro: facts + map */
+.v-venue { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: start; }
+.v-facts { display: grid; gap: 14px; }
+.v-fact { display: flex; gap: 14px; align-items: flex-start; background: #fff6cc; border-radius: 16px; padding: 16px 18px; }
+.v-fact:nth-child(2) { background: #ececfb; }
+.v-fact:nth-child(3) { background: #fde6e6; }
+.v-fact svg { flex: 0 0 auto; width: 28px; height: 28px; color: var(--navy); margin-top: 2px; }
+.v-fact h3 { margin: 0 0 2px; font-size: 1rem; }
+.v-fact p { margin: 0; font-size: 0.92rem; color: var(--ink); }
+.v-map { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #f3f4fa, #fff6cc); border: 1px solid #e3e5f0; display: grid; place-items: center; align-content: center; gap: 14px; }
+.v-map__pin { width: 64px; height: 64px; color: var(--red); }
+.v-map__text { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+.v-map iframe { position: absolute; inset: 0; border: 0; width: 100%; height: 100%; display: none; }
+.v-mapnote { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+
+/* Venue photo gallery (hidden until at least one photo is uploaded) */
+.v-gal { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; gap: 14px; }
+.v-gal__item { display: none; position: relative; border-radius: 18px; overflow: hidden; background: var(--photo) center / cover no-repeat; margin: 0; }
+.v-gal__item.has-photo { display: block; }
+.v-gal__item:first-child { grid-column: span 2; grid-row: span 2; }
+.v-gal__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; color: var(--white); font-weight: 700; font-size: 0.92rem; background: linear-gradient(to top, rgba(1,0,102,0.8), rgba(1,0,102,0)); }
+
+/* Getting here: route cards */
+.v-routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.v-route { background: var(--white); border: 1px solid #e3e5f0; border-top: 4px solid var(--gold); border-radius: 18px; padding: 22px; }
+.v-route:nth-child(2) { border-top-color: var(--red); }
+.v-route:nth-child(3) { border-top-color: var(--navy); }
+.v-route h3 { margin: 0 0 10px; font-size: 1.1rem; }
+.v-route p, .v-route li { font-size: 0.93rem; color: var(--ink); }
+.v-route ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.v-route p { margin: 0; }
+.v-tag { display: inline-block; margin-bottom: 10px; padding: 3px 12px; border-radius: 999px; background: var(--gold); color: var(--navy); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.v-strip { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+.v-chip { display: inline-flex; align-items: center; gap: 8px; background: #fff6cc; border-radius: 999px; padding: 9px 18px; font-size: 0.92rem; font-weight: 700; color: var(--navy); }
+.v-chip svg { width: 18px; height: 18px; }
+.v-callout { margin-top: 24px; background: #ececfb; border-radius: 16px; padding: 18px 22px; }
+.v-callout h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.v-callout p { margin: 0; font-size: 0.93rem; }
+
+/* Weather: four Tepi cards */
+.v-wx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.v-wxcard { border-radius: 22px; padding: 20px 18px 22px; text-align: center; }
+.v-wxcard:nth-child(1) { background: #fff3bf; }
+.v-wxcard:nth-child(2) { background: #fde6e6; }
+.v-wxcard:nth-child(3) { background: #e3ecff; }
+.v-wxcard:nth-child(4) { background: #ececfb; }
+.v-wxcard__pic { height: 170px; display: flex; align-items: center; justify-content: center; }
+.v-wxcard__pic img { max-height: 170px; max-width: 100%; object-fit: contain; }
+.v-wxcard__pic svg { width: 72px; height: 72px; color: var(--navy); }
+.v-wxcard__pic img:not([hidden]) + svg { display: none; }
+.v-wxcard h3 { margin: 10px 0 4px; font-size: 1.1rem; }
+.v-wxcard p { margin: 0; font-size: 0.9rem; color: var(--ink); }
+.v-temp { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--navy); }
+
+/* Packing list as tick chips */
+.v-pack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+.v-pack li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+.v-pack li::before { content: "\2713"; flex: 0 0 auto; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 0.85rem; }
+
+/* Good to know */
+.v-know { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.v-kcard { background: var(--white); border: 1px solid #e3e5f0; border-radius: 18px; padding: 20px; }
+.v-kcard svg { width: 28px; height: 28px; color: var(--red); }
+.v-kcard h3 { margin: 10px 0 4px; font-size: 1.02rem; }
+.v-kcard p { margin: 0; font-size: 0.9rem; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .v-venue { grid-template-columns: 1fr; }
+  .v-routes, .v-know { grid-template-columns: 1fr 1fr; }
+  .v-wx { grid-template-columns: 1fr 1fr; }
+  .v-gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+  .v-gal__item:first-child { grid-column: span 2; grid-row: span 1; }
+}
+@media (max-width: 560px) {
+  .v-wrap { padding: 40px 18px; }
+  .v-routes, .v-know, .v-pack { grid-template-columns: 1fr; }
+  .v-wxcard__pic { height: 140px; } .v-wxcard__pic img { max-height: 140px; }
+}
